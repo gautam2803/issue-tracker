@@ -148,11 +148,19 @@ using (var scope = app.Services.CreateScope())
     db.Database.EnsureCreated();
     
     // If the database already exists (like Neon default neondb) but has no tables,
-    // EnsureCreated does nothing. We force table creation here if they don't exist.
-    var databaseCreator = db.Database.GetService<IDatabaseCreator>() as IRelationalDatabaseCreator;
-    if (databaseCreator != null && !databaseCreator.HasTables())
+    // EnsureCreated does nothing. We query a table and check if it throws to force
+    // table creation (this bypasses provider-specific bugs in IRelationalDatabaseCreator.HasTables).
+    try
     {
-        databaseCreator.CreateTables();
+        _ = db.Users.Any();
+    }
+    catch (Exception ex)
+    {
+        if (ex.Message.Contains("42P01") || ex.Message.Contains("relation") || ex.Message.Contains("Invalid object name"))
+        {
+            var databaseCreator = db.Database.GetService<IDatabaseCreator>() as IRelationalDatabaseCreator;
+            databaseCreator?.CreateTables();
+        }
     }
 }
 
