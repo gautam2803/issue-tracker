@@ -135,12 +135,13 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// Apply pending EF Core migrations automatically on startup — convenient for
-// a free-tier deployment where you don't want a separate migration step.
+// Automatically create the database schema on startup. This allows
+// running against SQL Server locally and Postgres in production
+// without migration files mismatch.
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    db.Database.Migrate();
+    db.Database.EnsureCreated();
 }
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
