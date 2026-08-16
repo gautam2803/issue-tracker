@@ -11,7 +11,7 @@ import CreateIssuePage from './pages/CreateIssuePage';
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter basename="/issue-tracker">
+      <BrowserRouter basename="/resolveflow">
         <Navbar />
         <Routes>
           <Route path="/login" element={<LoginPage />} />
