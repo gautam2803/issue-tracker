@@ -11,6 +11,8 @@ using Microsoft.OpenApi.Models;
 using StackExchange.Redis;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Storage;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -141,7 +143,17 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    
+    // EnsureCreated creates the database if it doesn't exist
     db.Database.EnsureCreated();
+    
+    // If the database already exists (like Neon default neondb) but has no tables,
+    // EnsureCreated does nothing. We force table creation here if they don't exist.
+    var databaseCreator = db.Database.GetService<IDatabaseCreator>() as IRelationalDatabaseCreator;
+    if (databaseCreator != null && !databaseCreator.HasTables())
+    {
+        databaseCreator.CreateTables();
+    }
 }
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
