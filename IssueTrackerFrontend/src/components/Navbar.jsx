@@ -12,7 +12,7 @@ export default function Navbar() {
 
   return (
     <nav className="navbar">
-      <Link to="/" className="brand">Issue Tracker</Link>
+      <Link to="/" className="brand">ResolveFlow</Link>
       <div className="nav-right">
         {user ? (
           <>

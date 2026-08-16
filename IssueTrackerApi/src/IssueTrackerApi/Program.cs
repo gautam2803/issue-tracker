@@ -104,7 +104,7 @@ builder.Services.AddControllers()
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
-    options.SwaggerDoc("v1", new OpenApiInfo { Title = "Issue Tracker API", Version = "v1" });
+    options.SwaggerDoc("v1", new OpenApiInfo { Title = "ResolveFlow API", Version = "v1" });
 
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
