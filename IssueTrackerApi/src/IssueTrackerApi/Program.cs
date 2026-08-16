@@ -14,6 +14,10 @@ using System.Threading.RateLimiting;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage;
 
+// Force .NET to use polling for file changes rather than OS-level inotify,
+// preventing crashes in resource-constrained Linux environments like Render free tier.
+Environment.SetEnvironmentVariable("DOTNET_USE_POLLING_FILE_WATCHER", "1");
+
 var builder = WebApplication.CreateBuilder(args);
 
 // ---------------------------------------------------------------------
