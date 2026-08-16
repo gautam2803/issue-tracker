@@ -1,0 +1,21 @@
+# .NET Core build artifacts
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+**/AppDbContextModelSnapshot.cs
+
+# Node.js / React build artifacts
+**/node_modules/
+**/dist/
+**/.env
+**/.env.local
+
+# IDEs and OS
+.idea/
+.vscode/
+*.suo
+*.userosscache
+*.sln.docstates
+Thumbs.db
+.DS_Store
